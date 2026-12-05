@@ -1,0 +1,79 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VOXEL CHAOS</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  overflow: hidden;
+  background: #10131c;
+  color: white;
+  font-family: Arial, sans-serif;
+}
+#menu {
+  position: fixed;
+  top: 20px;
+  left: 20px;
+  z-index: 2;
+  background: #171d2b;
+  padding: 16px;
+  border: 1px solid #46536b;
+  border-radius: 12px;
+}
+h1 { margin: 0 0 8px; font-size: 22px; }
+p { margin: 0; color: #b8c5d9; }
+canvas { display: block; }
+</style>
+</head>
+<body>
+<div id="menu">
+  <h1>VOXEL CHAOS</h1>
+  <p>PROTOTIPO 0.1</p>
+  <p>Mundo 3D iniciado</p>
+</div>
+<canvas id="game"></canvas>
+<script>
+const canvas = document.getElementById("game");
+const ctx = canvas.getContext("2d");
+
+function resize() {
+  canvas.width = innerWidth;
+  canvas.height = innerHeight;
+  draw();
+}
+
+function draw() {
+  ctx.fillStyle = "#10131c";
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+  ctx.strokeStyle = "#29364c";
+  ctx.lineWidth = 1;
+
+  for(let x = 0; x < canvas.width; x += 40) {
+    ctx.beginPath();
+    ctx.moveTo(x, 0);
+    ctx.lineTo(x, canvas.height);
+    ctx.stroke();
+  }
+
+  for(let y = 0; y < canvas.height; y += 40) {
+    ctx.beginPath();
+    ctx.moveTo(0, y);
+    ctx.lineTo(canvas.width, y);
+    ctx.stroke();
+  }
+
+  ctx.fillStyle = "#8ca8ce";
+  ctx.font = "18px Arial";
+  ctx.fillText("VOXEL CHAOS - MUNDO EN CONSTRUCCIÓN", 20, canvas.height - 30);
+}
+
+window.addEventListener("resize", resize);
+resize();
+</script>
+</body>
+</html>
